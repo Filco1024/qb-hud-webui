@@ -1,0 +1,24 @@
+{
+  "name": "qb-hud-webui",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "mock": "node mock/server.mjs",
+    "test:flow": "node dev/flow-test.mjs",
+    "test:mobile": "node dev/mobile-test.mjs",
+    "test:features": "node dev/features-test.mjs"
+  },
+  "dependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.4",
+    "typescript": "~5.6.3",
+    "vite": "^6.3.5"
+  },
+  "description": "蓝图·遥测终端风格的 qBittorrent WebUI（纯静态，Vue 3 + Vite）"
+}

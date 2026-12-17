@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#081726"/>
+  <path d="M8 20V8h12" fill="none" stroke="#2fa8ff" stroke-width="2.4"/>
+  <path d="M56 44v12H44" fill="none" stroke="#2fa8ff" stroke-width="2.4"/>
+  <path d="M17 15h24l6 6v28H23l-6-6z" fill="#ff5a1f"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace" font-weight="700" font-size="21" fill="#081522">qB</text>
+  <circle cx="32" cy="54" r="2.4" fill="#2fa8ff"/>
+</svg>

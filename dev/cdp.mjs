@@ -84,6 +84,9 @@ export async function launch({ width = 1440, height = 900, mobile = false, dsf =
   return {
     errors,
     send,
+    on(method, fn) {
+      listeners.set(method, [...(listeners.get(method) || []), fn])
+    },
     async goto(url, waitMs = 2600) {
       const loaded = once('Page.loadEventFired')
       await send('Page.navigate', { url })

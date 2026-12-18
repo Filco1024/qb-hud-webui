@@ -3,14 +3,14 @@
 一个可替换 qBittorrent 自带 WebUI 的纯静态单页应用：冷白蓝图底 + 深蓝驾驶舱侧栏 + HUD 角标/刻度滚动条/切角控件，桌面与手机两套布局共用同一份数据层。所有操作走 qBittorrent 官方 WebAPI `/api/v2`，不需要自建后端。
 
 - 技术栈：Vue 3 + Vite + TypeScript，无 UI 组件库、无图表库
-- 形态：纯静态文件（`dist/` 或 `public/`），同源调用 qBittorrent API
+- 形态：纯静态文件（当前发布版在 `release/public/`，`npm run build` 生成 `dist/`），同源调用 qBittorrent API
 - 适配：qBittorrent **5.x（WebAPI 2.11+）实测**；对 4.1+ 旧版 WebAPI 做了保守兼容（旧版缺失的选项会禁用并标注，缺失接口给出可读提示）
 - 安全：只使用 qBittorrent 自身登录会话与 API；无外链请求/无统计；`/api` 不进入 Service Worker 缓存；详见下方“部署与安全”
 
 ## 功能
 
 - **登录/会话**：调用 `auth/login`，兼容 200 Ok./Fails.、403、5.2+ 204/401；会话过期自动回登录页；手机端登录输入框适配自动填充与深色背景
-- **任务列表**：虚拟滚动；完成/状态/分类/标签/关键字筛选（侧栏 16 种状态，含 停滞 / 上传已暂停 / 下载已暂停 / 活动中 / 静止 / 校验中 / 移动中 / 排队中 / 获取元数据 / 丢失文件）；排序（名称/进度/上下行速率/比例/大小/ETA/添加时间）；每行显示进度、人话备注、速度、走势、比例、**做种/下载人数（已连接/总数，桌面双行居中列 + 手机行内）**；次行结构化区分「分类 / 彩色 #标签胶囊 / 文件保存路径」
+- **任务列表**：虚拟滚动；完成/状态/分类/标签/关键字筛选（侧栏 16 种状态，含 停滞 / 上传已暂停 / 下载已暂停 / 活动中 / 静止 / 校验中 / 移动中 / 排队中 / 获取元数据 / 丢失文件）；排序（名称/进度/上下行速率/比例/大小/ETA/添加时间）；每行显示进度、人话备注、速度、比例、**种/下人数（已连接/总数，固定轨道对齐，桌面 58px 居中列 + 手机行内）**；次行结构化区分「分类 / 种属徽标 / 彩色 #标签胶囊 / 文件保存路径」
 - **批量操作**：桌面勾选 / 手机长按进入多选；批量继续、强制继续、暂停、重新校验、重新汇报、队列四项、限速、做种限制、设置位置、分类、标签、删除
 - **顶栏**：下载/上传速率波形、总进度环、做种体积、磁盘与备用限速、累计流量圆环；HUD 状态条显示链路/磁盘/下载占比/错误任务并支持可选浏览器通知
 - **添加种子**：磁力/HTTP 多行、`.torrent` 拖拽多选；分类、标签、保存路径、暂停、顺序下载、首尾分片优先、强制开始、队列置顶、自动 TMM、重命名、内容布局、停止条件、单任务限速与做种限制；批量「选择要下载的文件」队列（先暂停再逐个挑选、优先级分组批量提交）
@@ -25,7 +25,23 @@
 - **选项**：7 个标签约 220 项，覆盖 qBittorrent 5.1.2 全部 `app/preferences` 键（仅运行时只读字段除外）；下载/连接/速度/BitTorrent/RSS/Web UI/高级；支持依赖字段成组提交、随机端口联动、旧版不支持的项禁用标注、配置导出/导入（含全部偏好与界面外观）
 - **外观**（本地存储）：浅色蓝图 / 深色 HUD / 跟随系统；舒适 / 紧凑密度；标准 / 减弱动效
 - **PWA**：manifest、图标、Service Worker（静态外壳缓存，`/api` 直连不缓存；HTTPS 或 localhost 生效）
+- **做种/辅种自动判定**：显式标签或分类（`辅种` / `cross-seed` / `cross_seed` / `crossseed` / `做种`）优先；否则对已完成任务按 `downloaded/size` 判定：≈0（<5%）为**辅种**、≥50% 为**做种**、5%–50% 若无同名同大小已完整做种的成对任务则不显示徽标；未完成、出错、文件丢失不显示；徽标可点击筛选
+- **侧栏与筛选**：分区为「任务（全部/下载中/做种中/已完成/已暂停/错误 6 个主状态 + 「更多状态」折叠 10 个次要状态）」「类型（做种/辅种计数，点击筛选）」「分类」「标签」；工具栏筛选芯片条逐项 × 移除或一键清除；手机筛选弹层同步「类型」与重置
+- **数值列观感**：种/下与速率列采用固定轨道（标签 + 右对齐数值/斜杠/总数，等宽数字），零值只淡化已连接/零值本身、必要总数保持可读；深色与紧凑密度适配
 - **其他**：导出 `.torrent`（qB 5.0+ `/torrents/export` 原始字节，旧版拒绝不安全重建）、统计 / 日志、全部/清除筛选快捷键、响应式 860px 断点、安全区适配
+
+## 当前发布版（2026-12-18）
+
+可直接部署的构建产物在 `release/public/`（与 `qb-glass-webui.zip` 内容一致）：
+
+- 资源：`assets/index-seed-c07a248965d2.js`、`assets/index-seed-1fffab2db750.css`，入口 `index.html`
+- 基于 5.1.2 / WebAPI 2.11.4（本机）与 5.0.4 / WebAPI 2.11.2（VPS）真实任务验证
+- 本轮新增：做种/辅种自动判定与徽标；侧栏「更多状态」折叠与「类型」筛选；工具栏筛选芯片条；种/下与速率列固定轨道对齐；零值降噪；分类/标签区块首屏可见
+- 界面仍为纯静态：无外链、无统计、只调用 qBittorrent 自身 `/api/v2`
+
+部署时直接把 `release/public/` 内容复制到 qBittorrent 的 `<RootFolder>/public/`（见下方“部署到 qBittorrent”）。
+
+> `src/` 为早期 Vue 工程源码；`release/public/` 含后续在构建产物上迭代的修复与界面改动（R2 会话修复、布局、自动判定、侧栏与数值列优化等），二者尚未完全合并回源码。重新 `npm run build` 会得到早期版本的 `dist/`。
 
 ## 已知限制
 
@@ -50,7 +66,7 @@ npm run dev            # 开发模式，/api 代理到 mock 8080
 
 ```bash
 sudo mkdir -p /opt/qbittorrent-webui/public
-sudo cp -r dist/* /opt/qbittorrent-webui/public/
+sudo cp -r release/public/* /opt/qbittorrent-webui/public/
 sudo chown -R root:root /opt/qbittorrent-webui   # 建议只读，防前端文件被篡改
 sudo chmod -R a+rX /opt/qbittorrent-webui
 ```
@@ -79,7 +95,8 @@ src/            Vue 3 前端（api/store/actions/format/states/styles + componen
 mock/           Node 模拟 qBittorrent WebAPI（含速率仿真与详情接口）
 dev/            基于 CDP 的无头 Edge 自动化/截图脚本（测试用，可选）
 public/         PWA 图标、manifest、sw.js、站点图标
-dist/           构建产物（已 gitignore，npm run build 生成）
+dist/           早期源码工程构建产物（已 gitignore，npm run build 生成）
+release/public/ 当前发布版静态文件（可直接部署到 qBittorrent 的 public/）
 ```
 
 ## 自测（可选）

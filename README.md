@@ -1,6 +1,6 @@
-# qBittorrent 控制台 · 蓝图 · 遥测终端（qb-hud-webui）
+# qBittorrent 控制台 · 液态玻璃（qb-hud-webui）
 
-一个可替换 qBittorrent 自带 WebUI 的纯静态单页应用：冷白蓝图底 + 深蓝驾驶舱侧栏 + HUD 角标/刻度滚动条/切角控件，桌面与手机两套布局共用同一份数据层。所有操作走 qBittorrent 官方 WebAPI `/api/v2`，不需要自建后端。
+一个可替换 qBittorrent 自带 WebUI 的纯静态单页应用：液态玻璃（Liquid Glass）风格——柔光渐变底、毛玻璃卡片与深色玻璃侧栏、发光圆环与 iOS 风格胶囊控件，浅色与深色两套明暗，桌面与手机布局共用同一份数据层。所有操作走 qBittorrent 官方 WebAPI `/api/v2`，不需要自建后端。
 
 - 技术栈：Vue 3 + Vite + TypeScript，无 UI 组件库、无图表库
 - 形态：纯静态文件（当前发布版在 `release/public/`，`npm run build` 生成 `dist/`），同源调用 qBittorrent API
@@ -38,7 +38,7 @@
 - **RSS**：订阅/文件夹/移动/刷新/标为已读/未读计数/下载；自动下载规则完整 CRUD、生效订阅勾选、匹配条目预览
 - **搜索**：插件启用/停用/安装/卸载/更新；类别与插件筛选；分页加载
 - **选项**：7 个标签约 220 项，覆盖 qBittorrent 5.1.2 全部 `app/preferences` 键（仅运行时只读字段除外）；下载/连接/速度/BitTorrent/RSS/Web UI/高级；支持依赖字段成组提交、随机端口联动、旧版不支持的项禁用标注、配置导出/导入（含全部偏好与界面外观）
-- **外观**（本地存储）：浅色蓝图 / 深色 HUD / 跟随系统；舒适 / 紧凑密度；标准 / 减弱动效
+- **外观**（本地存储）：液态玻璃材质下的 浅色 / 深色 / 跟随系统；舒适 / 紧凑密度；标准 / 减弱动效（减弱会关闭过渡、脉冲与光晕动画）；顶栏「传输详情」旁的 `默认关闭 / 默认打开` 开关
 - **PWA**：manifest、图标、Service Worker（静态外壳缓存，`/api` 直连不缓存；HTTPS 或 localhost 生效）
 - **做种/辅种自动判定**：显式标签或分类（`辅种` / `cross-seed` / `cross_seed` / `crossseed` / `做种`）优先；否则对已完成任务按 `downloaded/size` 判定：≈0（<5%）为**辅种**、≥50% 为**做种**、5%–50% 若无同名同大小已完整做种的成对任务则不显示徽标；未完成、出错、文件丢失不显示；徽标可点击筛选
 - **侧栏与筛选**：分区为「任务（全部/下载中/做种中/已完成/已暂停/活动中 6 个主状态 + 「更多状态」折叠含错误等次要状态）」「类型（做种/辅种计数，点击筛选）」「分类」「标签」；工具栏筛选芯片条逐项 × 移除或一键清除；手机筛选弹层同步「类型」与重置；侧栏底部工具与选项/退出采用对齐网格，末行显示同步状态与版本
@@ -49,10 +49,10 @@
 
 可直接部署的构建产物在 `release/public/`：
 
-- 资源：`assets/index-seed-f24190a4d99f.js`、`assets/index-seed-e70aec2915b7.css`，入口 `index.html`
+- 资源：`assets/index-seed-1a12862a8aaf.js`、`assets/index-seed-618117832f7f.css`，入口 `index.html`
 - 基于 qBittorrent 5.1.2 / WebAPI 2.11.4 与 5.0.4 / WebAPI 2.11.2 验证
-- 本轮新增：分类改为静默色点加文本；主状态放出「活动中」并把「错误」收进「更多状态」；侧栏底部重排为工具网格、选项/退出按钮网格与状态版本行；修复次行「未分类」被种属徽标挤压截断
-- 既有能力保留：做种/辅种自动判定与徽标、类型筛选、工具栏筛选芯片条、种/下与速率列固定轨道、零值降噪
+- 本轮（1.1.0）：整体改为液态玻璃外观并强化玻璃质感；HUD 并入顶栏；筛选与排序缓存（F5 保持）；进度百分比随进度条位置移动；备用限速模块、搜索框与排序控件、复选框、滚动条、表头、圆环与波形光效重做；详细变更见 `CHANGELOG.md`
+- 既有能力保留：做种/辅种自动判定与徽标、类型筛选、筛选芯片条、种/下与速率列固定轨道、零值降噪、未分类截断修复
 - 界面仍为纯静态：无外链、无统计、只调用 qBittorrent 自身 `/api/v2`
 
 部署时直接把 `release/public/` 内容复制到 qBittorrent 的 `<RootFolder>/public/`（见下方“部署到 qBittorrent”）。
@@ -63,13 +63,17 @@
 
 以下截图全部用**纯模拟数据**渲染：所有 `/api/v2` 请求在浏览器请求阶段被拦截并替换为虚构的任务名、分类、标签、保存路径与统计值，不连接任何真实 qBittorrent 实例；截图前对页面文本与元素属性做过隐私关键词扫描。图中的 `DEMO-*` 任务、`/srv/qb/downloads/` 路径、`*.example.invalid` Tracker 均为演示用虚构内容。
 
-| 桌面总览 | 类型筛选（辅种） |
+| 桌面总览（浅色玻璃） | 展开传输详情 |
 | --- | --- |
-| ![桌面总览](docs/screenshots/desktop-overview.png) | ![类型筛选](docs/screenshots/desktop-cross-seed-filter.png) |
+| ![桌面总览](docs/screenshots/desktop-overview.png) | ![展开传输详情](docs/screenshots/desktop-expanded.png) |
 
-| 深色主题 | 手机布局 |
+| 类型筛选（辅种） | 深色主题 |
 | --- | --- |
-| ![深色主题](docs/screenshots/desktop-dark.png) | ![手机布局](docs/screenshots/mobile-overview.png) |
+| ![类型筛选](docs/screenshots/desktop-cross-seed-filter.png) | ![深色主题](docs/screenshots/desktop-dark.png) |
+
+| 手机布局 |
+| --- |
+| ![手机布局](docs/screenshots/mobile-overview.png) |
 
 ## 已知限制
 
@@ -167,6 +171,7 @@ public/         PWA 图标、manifest、sw.js、站点图标
 dist/           早期源码工程构建产物（已 gitignore，npm run build 生成）
 release/public/ 当前发布版静态文件（可直接部署到 qBittorrent 的 public/）
 docs/screenshots/ 纯模拟数据界面截图
+CHANGELOG.md   更新日志
 LICENSE        MIT 许可证
 SECURITY.md    漏洞报告渠道与响应范围
 ```

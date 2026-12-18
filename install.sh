@@ -22,6 +22,7 @@ DRY_RUN=0
 NO_RESTART=0
 ROLLBACK=0
 FORCE=0
+ASSUME_YES=0
 SRC=""
 REPO_REF=""
 REPO_PATH=""
@@ -58,6 +59,7 @@ usage() {
   --port <端口>              覆盖验收用的 WebUI 端口（默认读配置，缺省 8080）
   --no-restart               不停止/启动 systemd 服务，也不做在线验收
   --dry-run                  只下载、校验并打印将做的改动，不写任何文件
+  --yes                      跳过执行前的风险提示确认（非交互自动化用）
   --force                    跳过 qBittorrent 主版本检查（不推荐）
   -h, --help                 显示本帮助
 
@@ -73,6 +75,8 @@ usage() {
     --root-folder 指定宿主机路径并加 --no-restart，再自行挂载/重启容器。
   - 脚本会联网下载指定仓库并安装其静态文件；请只使用你信任的仓库，优先用
     固定 tag 或 commit，避免直接跟随可变分支。
+  - 正式安装前会打印风险提示并要求确认；--yes 可跳过，--dry-run 与 --rollback
+    不打断。免责条款见仓库 LICENSE 与 README「项目性质与免责声明」。
 EOF
 }
 
@@ -83,6 +87,7 @@ while [ "$#" -gt 0 ]; do
     --no-restart) NO_RESTART=1 ;;
     --rollback) ROLLBACK=1 ;;
     --force) FORCE=1 ;;
+    --yes) ASSUME_YES=1 ;;
     --ref) [ "$#" -ge 2 ] || die "--ref 需要一个值"; REPO_REF="$2"; shift ;;
     --ref=*) REPO_REF="${1#*=}" ;;
     --path) [ "$#" -ge 2 ] || die "--path 需要一个值"; REPO_PATH="$2"; shift ;;
@@ -439,6 +444,31 @@ info "将设置：WebUI\\AlternativeUIEnabled=true、WebUI\\RootFolder=$ROOT_FOL
 if [ "$DRY_RUN" -eq 1 ]; then
   info "dry-run：以上只是检查结果，未写入任何文件、未改配置、未重启服务"
   exit 0
+fi
+
+# ---------- risk acknowledgement ----------
+if [ "$ASSUME_YES" -eq 0 ]; then
+  cat >&2 <<'EOF'
+风险提示：本次安装将以 root 权限改动本机配置与服务。
+  - 会修改 qBittorrent.conf 的 WebUI\AlternativeUIEnabled 与 RootFolder，
+    替换 <RootFolder>/public/，并停止/启动 qBittorrent 服务。
+  - 可能造成服务中断、配置或任务数据损坏；请先运行 --dry-run，自行备份
+    qBittorrent.conf、现有 WebUI 目录与重要数据，并确认 --rollback 可用。
+  - 替代 WebUI 与 qBittorrent 同源并持有登录会话，页面内操作直接作用于真实任务。
+  - 本项目按“现状”提供，不作任何明示或默示担保，作者不对使用后果承担责任；
+    详见 LICENSE 与 README「项目性质与免责声明」。
+  - 本提示不排除依法不得以约定免除的责任。
+EOF
+  if [ -t 0 ]; then
+    printf '已阅读并接受以上内容请输入 yes：' >&2
+    read -r ACK || ACK=""
+  elif [ -r /dev/tty ] && [ -w /dev/tty ] && ( : > /dev/tty ) 2>/dev/null; then
+    printf '已阅读并接受以上内容请输入 yes：' > /dev/tty
+    read -r ACK < /dev/tty 2>/dev/null || ACK=""
+  else
+    die "非交互环境需显式加 --yes 表示已阅读并接受风险提示（未写入任何文件）"
+  fi
+  [ "$ACK" = "yes" ] || die "未确认，已中止（未写入任何文件）；加 --yes 可跳过确认"
 fi
 
 # ---------- deploy ----------

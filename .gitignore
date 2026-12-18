@@ -9,3 +9,4 @@ Thumbs.db
 qb-hud-webui.user.js
 !public/
 dev/_*.mjs
+*.miora

@@ -5,7 +5,22 @@
 - 技术栈：Vue 3 + Vite + TypeScript，无 UI 组件库、无图表库
 - 形态：纯静态文件（当前发布版在 `release/public/`，`npm run build` 生成 `dist/`），同源调用 qBittorrent API
 - 适配：qBittorrent **5.x（WebAPI 2.11+）实测**；对 4.1+ 旧版 WebAPI 做了保守兼容（旧版缺失的选项会禁用并标注，缺失接口给出可读提示）
-- 安全：只使用 qBittorrent 自身登录会话与 API；无外链请求/无统计；`/api` 不进入 Service Worker 缓存；详见下方“部署与安全”
+- 安全边界：只使用 qBittorrent 自身登录会话与 API；当前发布版静态文件无外链请求、无统计；`/api` 不进入 Service Worker 缓存。这是对当前构建的事实描述，不构成安全保证；详见下方“部署与安全”
+
+## 项目性质与免责声明
+
+本项目是个人维护的第三方替代 WebUI，与 qBittorrent 项目及其开发者没有关联，也未获其认可；`qBittorrent` 名称及相关商标归各自权利人所有。
+
+软件按「现状」提供，不提供任何明示或默示担保，包括对适销性、特定用途适用性及不侵权的担保。作者与版权持有人不对合同、侵权或其他情形下的索赔、损害或其他责任负责，包括因使用本软件或与之相关的其他处理所产生的责任。本段是 `LICENSE` 中 MIT 免责条款的中文说明，便于理解；如有不一致，以 `LICENSE` 英文原文为准。
+
+使用者自行评估并承担部署与运行风险：
+
+1. `install.sh` 需要 root 权限，会修改 `qBittorrent.conf`、替换 `<RootFolder>/public/`、停止并启动 qBittorrent 服务，可能造成服务中断、配置或任务数据损坏。使用前先运行 `--dry-run`，自行备份配置、WebUI 目录与重要数据，并确认 `--rollback` 可用。
+2. 替代 WebUI 与 qBittorrent 同源并持有登录会话，页面内的删除、限速、暂停、封禁等操作直接作用于真实任务；账号权限与操作后果由使用者负责。
+3. 不提供技术支持、维护承诺或响应时间承诺；issue 与讨论区不构成服务承诺。
+4. 第三方依赖（Vue、Vite、TypeScript 等）各自适用其许可条款；本声明不替代也不改变上游许可。
+
+本声明不排除依法不得以约定免除的责任。漏洞报告渠道与响应范围见 [SECURITY.md](SECURITY.md)。
 
 ## 功能
 
@@ -96,7 +111,7 @@ sudo bash install.sh owner/repo@v1.2.0 --path dist
 sudo bash install.sh --rollback
 ```
 
-脚本做的事（只动三处：`<WebUI RootFolder>/public`、qBittorrent.conf 里的 `WebUI\AlternativeUIEnabled` / `WebUI\RootFolder`、对应 systemd 服务的停止/启动）：
+脚本做的事（只动三处：`<WebUI RootFolder>/public`、qBittorrent.conf 里的 `WebUI\AlternativeUIEnabled` / `WebUI\RootFolder`、对应 systemd 服务的停止/启动）。正式安装前会打印风险提示并要求确认，`--yes` 可跳过；`--dry-run` 与 `--rollback` 不打断：
 
 1. 从 systemd 识别 `qbittorrent-nox` 实例、运行用户、`~/.config/qBittorrent/qBittorrent.conf`（多实例用 `--user`，也可 `--config` 直接指定）；
 2. 用 `https://codeload.github.com/<owner>/<repo>/tar.gz/<ref>` 下载（默认先试 `main` 再试 `master`；私有仓库设置 `GITHUB_TOKEN`）；拒绝符号链接、设备文件、绝对路径与 `..` 路径，解压超过 512MB 拒绝；
@@ -106,7 +121,7 @@ sudo bash install.sh --rollback
 6. 用本机 `http://127.0.0.1:<端口>/` 验收：首页引用新 JS/CSS 且资源 200 才算成功；失败自动恢复旧 `public` 与旧配置并重启；
 7. 写入最后安装记录；`--rollback` 可恢复上一版。
 
-常用选项：`--ref`（分支/tag/commit）、`--path`（仓库内目录）、`--user`、`--config`、`--root-folder`、`--port`、`--no-restart`、`--dry-run`、`--force`（跳过 <5.x 版本拒绝）。完整说明见 `bash install.sh --help`。
+常用选项：`--ref`（分支/tag/commit）、`--path`（仓库内目录）、`--user`、`--config`、`--root-folder`、`--port`、`--no-restart`、`--dry-run`、`--yes`（跳过执行前风险确认）、`--force`（跳过 <5.x 版本拒绝）。完整说明见 `bash install.sh --help`。
 
 - **信任提示**：任意仓库的 HTML/JS 会运行在 qBittorrent 同源页面内、可调用全部 `/api/v2` 并持有登录会话；只使用可信仓库，优先固定 tag 或 commit（`owner/repo@<sha>`），不要随意把未审查的短链喂给 `sudo bash`。
 - **Docker 版**不适用自动改配置：用 `--config <宿主机上的 qBittorrent.conf> --root-folder <宿主机目录> --no-restart` 只落盘与改配置，随后自行把目录挂载到容器的 `<RootFolder>/public` 并重启容器。
@@ -151,6 +166,9 @@ install.sh      一键部署脚本（从 GitHub 仓库安装到已有 qBittorren
 public/         PWA 图标、manifest、sw.js、站点图标
 dist/           早期源码工程构建产物（已 gitignore，npm run build 生成）
 release/public/ 当前发布版静态文件（可直接部署到 qBittorrent 的 public/）
+docs/screenshots/ 纯模拟数据界面截图
+LICENSE        MIT 许可证
+SECURITY.md    漏洞报告渠道与响应范围
 ```
 
 ## 自测（可选）
@@ -166,4 +184,4 @@ node dev/partials-test.mjs  # RSS/搜索插件/重命名/Peers/监视文件夹
 
 ## License
 
-未指定（如需要可补充 MIT 等开源协议）。
+MIT，见 [LICENSE](LICENSE)。项目性质与免责声明见上文，安全说明见 [SECURITY.md](SECURITY.md)。

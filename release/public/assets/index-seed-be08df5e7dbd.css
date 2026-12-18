@@ -1029,3 +1029,24 @@ html[data-style=glass][data-theme=dark] .tb-prog-row::before{background:radial-g
 html[data-style=glass][data-theme=dark] .tb-total-row::before{background:radial-gradient(circle,rgba(80,182,249,.36),rgba(34,199,184,.18) 46%,transparent 70%)}
 @keyframes hudGlow{0%,100%{opacity:.7}50%{opacity:1}}
 html[data-motion=reduce] .tb-prog-row::before,html[data-motion=reduce] .tb-total-row::before{animation:none}
+
+
+/* ===== ui24: liquid glass login + rate column order support ===== */
+html[data-style=glass] .login-card{background:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.85)!important;border-radius:28px!important;color:var(--text)!important;box-shadow:0 30px 70px -30px rgba(8,30,52,.45),inset 0 1px 0 rgba(255,255,255,.95)!important;-webkit-backdrop-filter:blur(32px) saturate(200%);backdrop-filter:blur(32px) saturate(200%)}
+html[data-style=glass] .login-card h1{color:var(--text)!important}
+html[data-style=glass] .login-card p.sub,html[data-style=glass] .login-card .sub,html[data-style=glass] .login-foot{color:var(--muted)!important}
+html[data-style=glass] .login-card label{color:var(--muted)!important}
+html[data-style=glass] .login-card .inp{height:46px!important;border-radius:14px!important;background:rgba(255,255,255,.66)!important;border:1px solid rgba(255,255,255,.9)!important;color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;caret-color:var(--c-dl)!important;padding:0 14px!important;font-size:15px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 4px 12px -8px rgba(8,30,52,.2)!important}
+html[data-style=glass] .login-card .inp::placeholder{color:var(--muted)!important;-webkit-text-fill-color:var(--muted)!important;opacity:.72!important}
+html[data-style=glass] .login-card .inp:focus{background:rgba(255,255,255,.86)!important;border-color:rgba(59,108,240,.65)!important;box-shadow:0 0 0 4px rgba(59,108,240,.16),inset 0 1px 0 rgba(255,255,255,.95)!important}
+html[data-style=glass] .login-card .pwd-toggle{color:var(--c-dl)!important;-webkit-text-fill-color:var(--c-dl)!important}
+html[data-style=glass] .login-logo{background:linear-gradient(160deg,#4c8dff,#2f6fe8)!important;border:0!important;border-radius:15px!important;clip-path:none!important;transform:none!important;box-shadow:0 12px 26px -10px rgba(47,111,232,.6),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html[data-style=glass] .login-btn{border-radius:999px!important;background:linear-gradient(180deg,#4c8dff,#2f6fe8)!important;color:#fff!important;border:0!important;clip-path:none!important;height:46px!important;font-size:15px!important;font-weight:600!important;box-shadow:0 12px 26px -10px rgba(47,111,232,.65),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html[data-style=glass] .login-card:after{display:none!important}
+html[data-style=glass] .login-card:before{color:var(--muted)!important}
+html[data-style=glass][data-theme=dark] .login-card{background:rgba(14,30,50,.66)!important;border-color:rgba(255,255,255,.14)!important;color:#dcebf7!important}
+html[data-style=glass][data-theme=dark] .login-card h1{color:#dcebf7!important}
+html[data-style=glass][data-theme=dark] .login-card p.sub,html[data-style=glass][data-theme=dark] .login-card .sub,html[data-style=glass][data-theme=dark] .login-foot{color:#9fb9cf!important}
+html[data-style=glass][data-theme=dark] .login-card .inp{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.16)!important;color:#dcebf7!important;-webkit-text-fill-color:#dcebf7!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)!important}
+html[data-style=glass][data-theme=dark] .login-card .inp::placeholder{color:#8eabc2!important;-webkit-text-fill-color:#8eabc2!important}
+html[data-style=glass][data-theme=dark] .login-card .inp:focus{background:rgba(255,255,255,.12)!important;border-color:rgba(120,180,255,.6)!important;box-shadow:0 0 0 4px rgba(80,160,255,.2)!important}

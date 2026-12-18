@@ -446,6 +446,7 @@ mkdir -p "$STATE_DIR"; chmod 700 "$STATE_DIR" 2>/dev/null || true
 STAMP="$(date +%Y%m%d-%H%M%S)"
 BK="$STATE_DIR/backup-$STAMP"
 mkdir -p "$BK"
+chmod 700 "$BK" 2>/dev/null || true
 cp -a "$CONFIG" "$BK/qBittorrent.conf"
 
 mkdir -p "$ROOT_FOLDER"

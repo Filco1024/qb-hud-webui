@@ -60,6 +60,46 @@ MOCK_AUTH=1 node mock/server.mjs   # 需要登录：admin / adminadmin
 npm run dev            # 开发模式，/api 代理到 mock 8080
 ```
 
+## 一键安装到已有 qBittorrent（install.sh）
+
+已经装好 qBittorrent 5.x 的 Linux VPS（systemd 的 `qbittorrent-nox@<user>.service` 或 `qbittorrent-nox.service`），可以用一条命令从任意 GitHub 仓库/分支/tag 拉取静态 WebUI 并部署到当前实例：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Filco1024/qb-hud-webui/main/install.sh \
+  | sudo bash -s -- Filco1024/qb-hud-webui --dry-run
+```
+
+去掉 `--dry-run` 即正式安装；也可以指定其他仓库或版本：
+
+```bash
+# 本仓库最新 main
+curl -fsSL https://raw.githubusercontent.com/Filco1024/qb-hud-webui/main/install.sh \
+  | sudo bash -s -- https://github.com/Filco1024/qb-hud-webui
+
+# 固定 tag / commit，或指定仓库内构建目录
+sudo bash install.sh owner/repo@v1.2.0 --path dist
+
+# 回滚到安装前的 public 与 qBittorrent.conf
+sudo bash install.sh --rollback
+```
+
+脚本做的事（只动三处：`<WebUI RootFolder>/public`、qBittorrent.conf 里的 `WebUI\AlternativeUIEnabled` / `WebUI\RootFolder`、对应 systemd 服务的停止/启动）：
+
+1. 从 systemd 识别 `qbittorrent-nox` 实例、运行用户、`~/.config/qBittorrent/qBittorrent.conf`（多实例用 `--user`，也可 `--config` 直接指定）；
+2. 用 `https://codeload.github.com/<owner>/<repo>/tar.gz/<ref>` 下载（默认先试 `main` 再试 `master`；私有仓库设置 `GITHUB_TOKEN`）；拒绝符号链接、设备文件、绝对路径与 `..` 路径，解压超过 512MB 拒绝；
+3. 自动在仓库内查找 `release/public`、`public`、`dist`、根目录中含 `index.html` 的目录（或 `--path` 指定），校验 `index.html` 引用的本地 JS/CSS/文件全部存在；
+4. 备份现有 `public` → `public-prev`、配置 → `/var/lib/qb-webui-deploy/backup-<时间>/`，暂存 `public-new` 后原子替换，文件归 `root:root` 只读可执行位；
+5. 唯一地修改上述两个配置键（保留其余配置与文件属主/权限），重启服务；
+6. 用本机 `http://127.0.0.1:<端口>/` 验收：首页引用新 JS/CSS 且资源 200 才算成功；失败自动恢复旧 `public` 与旧配置并重启；
+7. 写入最后安装记录；`--rollback` 可恢复上一版。
+
+常用选项：`--ref`（分支/tag/commit）、`--path`（仓库内目录）、`--user`、`--config`、`--root-folder`、`--port`、`--no-restart`、`--dry-run`、`--force`（跳过 <5.x 版本拒绝）。完整说明见 `bash install.sh --help`。
+
+- **信任提示**：任意仓库的 HTML/JS 会运行在 qBittorrent 同源页面内、可调用全部 `/api/v2` 并持有登录会话；只使用可信仓库，优先固定 tag 或 commit（`owner/repo@<sha>`），不要随意把未审查的短链喂给 `sudo bash`。
+- **Docker 版**不适用自动改配置：用 `--config <宿主机上的 qBittorrent.conf> --root-folder <宿主机目录> --no-restart` 只落盘与改配置，随后自行把目录挂载到容器的 `<RootFolder>/public` 并重启容器。
+- 仅支持 qBittorrent 5.x 的替代 WebUI 目录规则；4.x 会拒绝（除非 `--force`）。
+- 脚本不安装/升级 qBittorrent、不改端口/账号/密码/限速等任何其他设置。
+
 ## 部署到 qBittorrent（推荐：替代 WebUI）
 
 > **qBittorrent 5.x 的替代 WebUI 固定从 `<RootFolder>/public/` 与 `<RootFolder>/private/` 读取页面**，所以 `RootFolder` 要指向包含 `public` 的那一层目录，不能把 `index.html` 直接放在根目录（否则所有页面返回 500「不可接受的文件类型，只允许使用常规文件」）。
@@ -94,6 +134,7 @@ WebUI\RootFolder=/opt/qbittorrent-webui
 src/            Vue 3 前端（api/store/actions/format/states/styles + components）
 mock/           Node 模拟 qBittorrent WebAPI（含速率仿真与详情接口）
 dev/            基于 CDP 的无头 Edge 自动化/截图脚本（测试用，可选）
+install.sh      一键部署脚本（从 GitHub 仓库安装到已有 qBittorrent 5.x）
 public/         PWA 图标、manifest、sw.js、站点图标
 dist/           早期源码工程构建产物（已 gitignore，npm run build 生成）
 release/public/ 当前发布版静态文件（可直接部署到 qBittorrent 的 public/）

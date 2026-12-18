@@ -1,6 +1,6 @@
 # qBittorrent 控制台 · 蓝图 · 遥测终端（qb-hud-webui）
 
-一个可替换 qBittorrent 自带 WebUI 的纯静态单页应用：冷白蓝图底 + 深蓝驾驶舱侧栏 + HUD 角标/刻度滚动条/切角控件，桌面与手机两套布局共用同一份数据层。所有操作走 qBittorrent 官方 WebAPI `/api/v2`，不需要自建后端。
+一个可替换 qBittorrent 自带 WebUI 的纯静态单页应用：冷白蓝图底 + 深蓝驾驶舱侧栏 + HUD 角标/刻度滚动条/切角控件，桌面与**手机**两套布局共用同一份数据层。所有操作走 qBittorrent 官方 WebAPI `/api/v2`，不需要自建后端。
 
 - 技术栈：Vue 3 + Vite + TypeScript，无 UI 组件库、无图表库
 - 形态：纯静态文件（当前发布版在 `release/public/`，`npm run build` 生成 `dist/`），同源调用 qBittorrent API

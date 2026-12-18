@@ -1,7 +1,7 @@
 const PREFIX = 'qb-hud-shell:' + self.registration.scope + ':';
-const CACHE = PREFIX + '12170d3a3e5b';
+const CACHE = PREFIX + 'bdce35f0523c';
 const resolve = (p) => new URL(p, self.registration.scope).href;
-const ASSETS = ["./assets/index-seed-b3a2d34df818.js", "./assets/index-seed-be08df5e7dbd.css"];
+const ASSETS = ["./assets/index-seed-b3a2d34df818.js", "./assets/index-seed-b3c3478dbf7e.css"];
 const CORE = ['./index.html', './manifest.webmanifest', './favicon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png', ...ASSETS];
 const STATIC = new Set(CORE.slice(1).map(resolve));
 const navigations = new Set(['./', './index.html'].map(resolve));

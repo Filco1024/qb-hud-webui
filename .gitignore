@@ -8,3 +8,4 @@ Thumbs.db
 .env.*
 qb-hud-webui.user.js
 !public/
+dev/_*.mjs

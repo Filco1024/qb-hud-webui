@@ -606,3 +606,30 @@ html[data-theme='dark'] .mc-peers .mp.zero b em{color:var(--faint)}
 .qf-chip:hover,.qf-clear:hover{color:var(--text);border-color:var(--line-strong);background:var(--hover)}
 .qf-clear{color:var(--muted);border-style:dashed}
 @media (max-width: 1180px){ .qf-bar{max-width:200px} }
+
+/* ===== category: quiet label instead of a heavy pill ===== */
+.tagline .sub-cat{display:inline-flex;align-items:center;gap:4px;flex:0 1 auto;min-width:0;max-width:34%;height:16px;padding:0;border:0;border-radius:0;background:none;color:var(--muted);font-family:var(--font);font-size:11px;font-weight:500;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tagline .sub-cat::before{content:"";flex:none;width:5px;height:5px;border-radius:1.5px;background:var(--cat,var(--faint));opacity:.9}
+.tagline .sub-cat.uncat{background:none;color:var(--faint);font-weight:400}
+html[data-theme='dark'] .tagline .sub-cat{background:none;color:#b9d2e6}
+html[data-theme='dark'] .tagline .sub-cat.uncat{background:none;color:var(--faint)}
+
+/* ===== sidebar footer: aligned button grids + meta row ===== */
+.side-foot{gap:7px;padding-top:9px}
+.side-foot .foot-tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-bottom:0}
+.side-foot .foot-tools .pill-btn{height:28px;padding:0;border-radius:9px;justify-content:center;font-size:11.5px}
+.side-foot .foot-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.side-foot .foot-actions .pill-btn,.side-foot .foot-actions .logout-btn{height:30px;width:100%;padding:0;border-radius:9px;justify-content:center;font-size:11.5px;gap:5px}
+.side-foot .foot-actions .pill-btn{display:inline-flex;align-items:center}
+.side-foot .foot-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;font-size:10.5px}
+.side-foot .foot-meta .sync-state{flex:none;white-space:nowrap}
+.side-foot .foot-meta .ver{flex:0 1 auto;min-width:0;font-size:10px}
+
+
+/* ===== fix: category text clipped by the type badge ===== */
+.nm-sub .tagline{flex:0 0 auto;gap:6px;max-width:100%}
+.tagline .sub-cat{flex:0 0 auto;max-width:150px}
+.tagline .qbs-badge{flex:0 0 auto}
+.tagline .sub-tag{flex:0 1 auto;min-width:0;max-width:94px;overflow:hidden;text-overflow:ellipsis}
+.nm-sub .sub-path{flex:1 1 0;min-width:0}
+.mcard .tagline{gap:6px}

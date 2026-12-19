@@ -1182,3 +1182,55 @@ html[data-style=glass] .sidebar .side-foot .pill-btn,
 html[data-style=glass] .sidebar .side-foot .logout-btn{color:#e1eef8;background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.2)}
 html[data-style=glass] .sidebar .foot-meta{color:#b9d0e2}
 html[data-style=glass] .sidebar .foot-meta .ver{color:#a9c8de}
+
+
+/* ===== ui29: progress color A (gradient by progress) + C (end dot) ===== */
+@supports (background: color-mix(in oklab, #000, #fff)){
+  html[data-style=glass] .trow .bar > i{background:color-mix(in oklab,#3b6cf0,#22c7b8 var(--p,0%))!important}
+  html[data-style=glass][data-theme=dark] .trow .bar > i{background:color-mix(in oklab,#4c8dff,#2fd0be var(--p,0%))!important}
+}
+html[data-style=glass] .trow .prog::after{content:"";position:absolute;top:14px;left:clamp(4px,var(--p,0%),calc(100% - 4px));width:8px;height:8px;border-radius:50%;transform:translateX(-50%);background:#fff;box-shadow:0 0 0 2px rgba(59,108,240,.5),0 0 8px 2px rgba(59,108,240,.75);pointer-events:none;transition:left .3s cubic-bezier(.22,.8,.36,1)}
+html[data-style=glass][data-theme=dark] .trow .prog::after{background:#eaf6ff;box-shadow:0 0 0 2px rgba(80,182,249,.55),0 0 10px 2px rgba(80,182,249,.9)}
+html[data-motion=reduce] .trow .prog::after{transition:none}
+/* ===== ui29: glass pass for modals/settings/detail/empty/toasts ===== */
+html[data-style=glass] .btn{border-radius:999px}
+html[data-style=glass] .btn.primary{background:linear-gradient(180deg,#4c8dff,#2f6fe8);box-shadow:0 10px 22px -8px rgba(47,111,232,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+html[data-style=glass] .btn.ghost{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.82);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+html[data-style=glass][data-theme=dark] .btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#dcebf7}
+html[data-style=glass] .d-tab{background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.72);border-radius:999px;color:var(--muted)}
+html[data-style=glass] .d-tab.on{background:linear-gradient(180deg,#4c8dff,#2f6fe8);color:#fff;border-color:transparent;box-shadow:0 6px 14px -8px rgba(47,111,232,.65),inset 0 1px 0 rgba(255,255,255,.3)}
+html[data-style=glass][data-theme=dark] .d-tab{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#b9d1e4}
+html[data-style=glass][data-theme=dark] .d-tab.on{background:linear-gradient(180deg,#2f8fe8,#1a6fd0);border-color:rgba(140,200,255,.5);color:#fff}
+html[data-style=glass] .d-card{background:rgba(255,255,255,.46);border:1px solid rgba(255,255,255,.78);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+html[data-style=glass][data-theme=dark] .d-card{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+html[data-style=glass] .f-row,html[data-style=glass] .kv-row{border-bottom-color:rgba(24,40,80,.07)}
+html[data-style=glass][data-theme=dark] .f-row,html[data-style=glass][data-theme=dark] .kv-row{border-bottom-color:rgba(255,255,255,.07)}
+html[data-style=glass] .piece-strip{border-radius:7px}
+html[data-style=glass] .opt-tabs,html[data-style=glass] .d-tabs{border-bottom-color:rgba(24,40,80,.08)}
+html[data-style=glass][data-theme=dark] .opt-tabs,html[data-style=glass][data-theme=dark] .d-tabs{border-bottom-color:rgba(255,255,255,.08)}
+html[data-style=glass] .toast{background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.86);border-radius:999px;box-shadow:0 18px 40px -18px rgba(8,30,52,.42),inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(30px) saturate(200%);backdrop-filter:blur(30px) saturate(200%);color:var(--text)}
+html[data-style=glass][data-theme=dark] .toast{background:rgba(14,30,52,.8);border-color:rgba(255,255,255,.16);color:#e3f1fc;box-shadow:0 18px 40px -16px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.12)}
+html[data-style=glass] input[type=checkbox],html[data-style=glass] input[type=radio]{accent-color:#3b6cf0}
+html[data-style=glass] .empty{color:var(--muted)}
+html[data-style=glass] .empty-btn{border-radius:999px}
+/* mobile: drop per-card blur for smooth scrolling, keep translucent glass card */
+html[data-style=glass] .mcard{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(255,255,255,.68)!important}
+html[data-style=glass][data-theme=dark] .mcard{background:rgba(16,32,54,.62)!important}
+
+
+/* ===== ui30: rounded glass inputs inside modals/settings ===== */
+html[data-style=glass] .modal .inp,
+html[data-style=glass] .modal textarea,
+html[data-style=glass] .modal select,
+html[data-style=glass] .modal .mini-select{border-radius:12px!important;border:1px solid rgba(255,255,255,.82)!important;background:rgba(255,255,255,.58)!important;color:var(--text)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)!important}
+html[data-style=glass][data-theme=dark] .modal .inp,
+html[data-style=glass][data-theme=dark] .modal textarea,
+html[data-style=glass][data-theme=dark] .modal select,
+html[data-style=glass][data-theme=dark] .modal .mini-select{border-color:rgba(255,255,255,.16)!important;background:rgba(255,255,255,.08)!important;color:#dcebf7!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)!important}
+html[data-style=glass] .modal input[type=checkbox],
+html[data-style=glass] .modal input[type=radio]{width:16px;height:16px}
+
+
+/* ===== ui31: brand mark matches favicon (blue glass) + tag chips without # ===== */
+html[data-style=glass] .brand-mark{background:linear-gradient(135deg,#5ea2ff,#2563eb)!important;border:0!important;border-radius:10px!important;clip-path:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:0 8px 18px -6px rgba(37,99,235,.65),inset 0 1px 0 rgba(255,255,255,.45)!important;text-shadow:0 1px 1px rgba(8,24,48,.25)}
+html[data-style=glass] .tagline .sub-tag{padding:0 6px}

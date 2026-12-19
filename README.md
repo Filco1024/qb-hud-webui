@@ -49,9 +49,9 @@
 
 可直接部署的构建产物在 `release/public/`：
 
-- 资源：`assets/index-seed-b3a2d34df818.js`、`assets/index-seed-b3c3478dbf7e.css`，入口 `index.html`
+- 资源：`assets/index-seed-b3a2d34df818.js`、`assets/index-seed-edbb85c1db25.css`，入口 `index.html`
 - 基于 qBittorrent 5.1.2 / WebAPI 2.11.4 与 5.0.4 / WebAPI 2.11.2 验证
-- 本轮（1.1.0 → 1.1.2）：整体改为液态玻璃外观并强化玻璃质感；登录页、速率列顺序与通知提示修正；HUD 并入顶栏；筛选与排序缓存（F5 保持）；进度百分比随进度条位置移动；备用限速模块、搜索框与排序控件、复选框、滚动条、表头、圆环与波形光效重做；详细变更见 `CHANGELOG.md`
+- 本轮（1.1.0 → 1.1.3）：整体改为液态玻璃外观并持续加强；登录页、手机端与图标重设计；登录页自动填充、速率列顺序、通知提示、侧栏对比度修正；HUD 并入顶栏；筛选与排序缓存（F5 保持）；进度百分比随进度条位置移动；备用限速模块、搜索框与排序控件、复选框、滚动条、表头、圆环与波形光效重做；详细变更见 `CHANGELOG.md`
 - 既有能力保留：做种/辅种自动判定与徽标、类型筛选、筛选芯片条、种/下与速率列固定轨道、零值降噪、未分类截断修复
 - 界面仍为纯静态：无外链、无统计、只调用 qBittorrent 自身 `/api/v2`
 
@@ -67,7 +67,7 @@
 | --- | --- |
 | ![桌面总览](docs/screenshots/desktop-overview.png) | ![展开传输详情](docs/screenshots/desktop-expanded.png) |
 
-| 类型筛选（辅种） | 深色主题 |
+| 类型筛选（做种） | 深色主题 |
 | --- | --- |
 | ![类型筛选](docs/screenshots/desktop-cross-seed-filter.png) | ![深色主题](docs/screenshots/desktop-dark.png) |
 
